@@ -42,6 +42,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const passcodeMessage =
     document.getElementById("passcodeMessage");
 
+  const videoThumbnail =
+    document.getElementById("videoThumbnail");
+
+  const videoThumbnailImage =
+    document.getElementById("videoThumbnailImage");
+
+  const videoPlayerOverlay =
+    document.getElementById("videoPlayerOverlay");
+
+  const videoPlayer =
+    document.getElementById("videoPlayer");
+
+  const closeVideoPlayer =
+    document.getElementById("closeVideoPlayer");
+
 
   /* =====================================
      CONFIG
@@ -52,6 +67,24 @@ document.addEventListener("DOMContentLoaded", () => {
    */
   const CORRECT_PASSCODE =
     "1409";
+
+
+  /* Paste the video ID from the YouTube URL into data-youtube-id on #finalReveal. */
+  const YOUTUBE_VIDEO_ID =
+    finalReveal?.dataset.youtubeId || "";
+
+
+  if (
+    YOUTUBE_VIDEO_ID &&
+    YOUTUBE_VIDEO_ID !==
+      "REPLACE_WITH_YOUTUBE_VIDEO_ID" &&
+    videoThumbnailImage
+  ) {
+
+    videoThumbnailImage.src =
+      `https://i.ytimg.com/vi/${encodeURIComponent(YOUTUBE_VIDEO_ID)}/maxresdefault.jpg`;
+
+  }
 
 
   /*
@@ -81,6 +114,9 @@ document.addEventListener("DOMContentLoaded", () => {
     false;
 
   let springStopTimer =
+    null;
+
+  let countdownTimer =
     null;
 
 
@@ -222,6 +258,18 @@ document.addEventListener("DOMContentLoaded", () => {
       true;
 
 
+    if (countdownTimer !== null) {
+
+      window.clearInterval(
+        countdownTimer
+      );
+
+      countdownTimer =
+        null;
+
+    }
+
+
     /*
      * Stop Spring when the
      * countdown unlocks.
@@ -238,6 +286,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     showScene(
       passcodeScene
+    );
+
+
+    /*
+     * Keep the completed flower field behind
+     * the passcode, while hiding its clock copy.
+     */
+    countdownScene?.classList.add(
+      "is-active",
+      "is-complete"
+    );
+
+  }
+
+
+  function startCountdown() {
+
+    updateCountdown();
+
+    if (
+      countdownFinished ||
+      countdownTimer !== null
+    ) {
+      return;
+    }
+
+    countdownTimer = window.setInterval(
+      updateCountdown,
+      1000
     );
 
   }
@@ -339,20 +416,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   /* =====================================
-     COUNTDOWN LOOP
-  ===================================== */
-
-  updateCountdown();
-
-
-  const countdownTimer =
-    window.setInterval(
-      updateCountdown,
-      1000
-    );
-
-
-  /* =====================================
      FAKE ENDING → COUNTDOWN
   ===================================== */
 
@@ -371,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
      * Let the message breathe.
      */
 
-    await wait(5000);
+    await wait(1000);
 
 
     /*
@@ -388,6 +451,10 @@ document.addEventListener("DOMContentLoaded", () => {
      */
 
     startSpringTeaser();
+
+
+    /* Start checking only after the countdown scene is visible. */
+    startCountdown();
 
   }
 
@@ -556,6 +623,83 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
   }
+
+
+  /* =====================================
+     YOUTUBE FINAL REVEAL
+  ===================================== */
+
+  function openVideoPlayer() {
+
+    if (
+      !YOUTUBE_VIDEO_ID ||
+      YOUTUBE_VIDEO_ID ===
+        "REPLACE_WITH_YOUTUBE_VIDEO_ID" ||
+      !videoPlayer ||
+      !videoPlayerOverlay
+    ) {
+
+      showPasscodeMessage(
+        "Add your YouTube video ID first ❤️"
+      );
+
+      return;
+
+    }
+
+
+    videoPlayer.src =
+      `https://www.youtube-nocookie.com/embed/${encodeURIComponent(YOUTUBE_VIDEO_ID)}?autoplay=1&controls=1&rel=0`;
+
+
+    videoPlayerOverlay.classList.add(
+      "is-open"
+    );
+
+
+    videoPlayerOverlay.setAttribute(
+      "aria-hidden",
+      "false"
+    );
+
+  }
+
+
+  function closeVideo() {
+
+    if (!videoPlayerOverlay || !videoPlayer) {
+      return;
+    }
+
+
+    videoPlayerOverlay.classList.remove(
+      "is-open"
+    );
+
+
+    videoPlayerOverlay.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+
+    /* Stop playback when the overlay is closed. */
+    videoPlayer.src =
+      "";
+
+  }
+
+
+  videoThumbnail?.addEventListener(
+    "click",
+    openVideoPlayer
+  );
+
+
+  closeVideoPlayer?.addEventListener(
+    "click",
+    closeVideo
+  );
 
 
   /* =====================================

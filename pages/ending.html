@@ -29,7 +29,7 @@
 
   <link
     rel="stylesheet"
-    href="../css/ending.css?v=5"
+    href="../css/ending.css?v=6"
   />
 </head>
 
@@ -385,6 +385,7 @@
     <section
       id="finalReveal"
       class="ending-scene final-reveal"
+      data-youtube-id="zqIIUIP5mSg"
     >
 
       <div class="final-heart">
@@ -399,13 +400,56 @@
         The real ending is waiting...
       </p>
 
+      <button
+        id="videoThumbnail"
+        class="video-thumbnail"
+        type="button"
+        aria-label="Play the anniversary video"
+      >
+        <img
+          id="videoThumbnailImage"
+          alt="Anniversary video preview"
+        />
+
+        <span class="video-thumbnail-fallback">
+          Our anniversary film
+        </span>
+
+        <span class="video-thumbnail-play" aria-hidden="true">
+          ▶
+        </span>
+      </button>
+
     </section>
 
   </main>
 
 
+  <div
+    id="videoPlayerOverlay"
+    class="video-player-overlay"
+    aria-hidden="true"
+  >
+    <button
+      id="closeVideoPlayer"
+      class="video-player-close"
+      type="button"
+      aria-label="Close video"
+    >
+      ×
+    </button>
+
+    <iframe
+      id="videoPlayer"
+      title="Anniversary video"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  </div>
+
+
   <script
-    src="../js/ending.js?v=3"
+    src="../js/ending.js?v=4"
   ></script>
 
 </body>
