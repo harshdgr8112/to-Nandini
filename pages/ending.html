@@ -1,457 +1,264 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-<head>
-  <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  />
+    <title>You Thought This Was It? ❤️</title>
 
-  <title>You Thought This Was It? ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  />
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-    crossorigin
-  />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;500;600;700;800&family=Quicksand:wght@500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
+    <link rel="stylesheet" href="../css/ending.css?v=7" />
+  </head>
 
-  <link
-    rel="stylesheet"
-    href="../css/ending.css?v=6"
-  />
-</head>
-
-
-<body>
-
-  <main class="ending-page">
-
-    <!-- =====================================
+  <body>
+    <main class="ending-page">
+      <!-- =====================================
          BACKGROUND
     ====================================== -->
 
-    <div
-      class="ending-background"
-      aria-hidden="true"
-    ></div>
+      <div class="ending-background" aria-hidden="true"></div>
 
-    <div
-      class="ending-vignette"
-      aria-hidden="true"
-    ></div>
+      <div class="ending-vignette" aria-hidden="true"></div>
 
-
-    <!-- =====================================
+      <!-- =====================================
          SPRING MUSIC
     ====================================== -->
 
-    <audio
-      id="springMusic"
-      src="../assets/music/spring.mp3"
-      preload="auto"
-    ></audio>
+      <audio
+        id="springMusic"
+        src="../assets/music/spring.mp3"
+        preload="auto"
+      ></audio>
 
-
-    <!-- =====================================
+      <!-- =====================================
          FAKE ENDING
     ====================================== -->
 
-    <section
-      id="fakeEnding"
-      class="ending-scene is-active"
-    >
+      <section id="fakeEnding" class="ending-scene is-active">
+        <div class="ending-small-line">you made it this far...</div>
 
-      <div class="ending-small-line">
-        you made it this far...
-      </div>
+        <h1 class="ending-main-text">You did it. ❤️</h1>
 
-      <h1 class="ending-main-text">
-        You did it. ❤️
-      </h1>
+        <p class="ending-second-text">You thought this was it, my love?</p>
+      </section>
 
-      <p class="ending-second-text">
-        You thought this was it, my love?
-      </p>
-
-    </section>
-
-
-    <!-- =====================================
+      <!-- =====================================
          COUNTDOWN
     ====================================== -->
 
-    <section
-      id="countdownScene"
-      class="ending-scene countdown-scene"
-    >
-
-      <!-- ===================================
+      <section id="countdownScene" class="ending-scene countdown-scene">
+        <!-- ===================================
            FLOWER FIELD
       ==================================== -->
 
-      <div
-        class="tangerine-field"
-        aria-hidden="true"
-      >
+        <div class="tangerine-field" aria-hidden="true">
+          <img
+            src="../assets/images/tangerines/flower-field.png"
+            alt=""
+            draggable="false"
+          />
+        </div>
 
-        <img
-          src="../assets/images/tangerines/flower-field.png"
-          alt=""
-          draggable="false"
-        />
-
-      </div>
-
-
-      <!-- ===================================
+        <!-- ===================================
            COUPLE
       ==================================== -->
 
-      <div
-        class="tangerine-decoration tangerine-couple"
-        aria-hidden="true"
-      >
+        <div class="tangerine-decoration tangerine-couple" aria-hidden="true">
+          <img
+            src="../assets/images/tangerines/couple.png"
+            alt=""
+            draggable="false"
+          />
+        </div>
 
-        <img
-          src="../assets/images/tangerines/couple.png"
-          alt=""
-          draggable="false"
-        />
-
-      </div>
-
-
-      <!-- ===================================
+        <!-- ===================================
            BICYCLE
       ==================================== -->
 
-      <div
-        class="tangerine-decoration tangerine-bicycle"
-        aria-hidden="true"
-      >
+        <div class="tangerine-decoration tangerine-bicycle" aria-hidden="true">
+          <img
+            src="../assets/images/tangerines/bicycle.png"
+            alt=""
+            draggable="false"
+          />
+        </div>
 
-        <img
-          src="../assets/images/tangerines/bicycle.png"
-          alt=""
-          draggable="false"
-        />
-
-      </div>
-
-
-      <!-- ===================================
+        <!-- ===================================
            TANGERINES
       ==================================== -->
 
-      <div
-        class="tangerine-decoration tangerine-orange"
-        aria-hidden="true"
-      >
+        <div class="tangerine-decoration tangerine-orange" aria-hidden="true">
+          <img
+            src="../assets/images/tangerines/tangerines.png"
+            alt=""
+            draggable="false"
+          />
+        </div>
 
-        <img
-          src="../assets/images/tangerines/tangerines.png"
-          alt=""
-          draggable="false"
-        />
-
-      </div>
-
-
-      <!-- ===================================
+        <!-- ===================================
            COUNTDOWN CONTENT
       ==================================== -->
 
-      <div class="countdown-content">
+        <div class="countdown-content">
+          <div class="countdown-kicker">something special is waiting...</div>
 
-        <div class="countdown-kicker">
-          something special is waiting...
+          <h2 class="countdown-title">Until 14 September</h2>
+
+          <div id="countdownClock" class="countdown-clock">
+            <div class="countdown-unit">
+              <span id="countdownDays"> 00 </span>
+
+              <small> days </small>
+            </div>
+
+            <div class="countdown-separator">:</div>
+
+            <div class="countdown-unit">
+              <span id="countdownHours"> 00 </span>
+
+              <small> hours </small>
+            </div>
+
+            <div class="countdown-separator">:</div>
+
+            <div class="countdown-unit">
+              <span id="countdownMinutes"> 00 </span>
+
+              <small> minutes </small>
+            </div>
+
+            <div class="countdown-separator">:</div>
+
+            <div class="countdown-unit">
+              <span id="countdownSeconds"> 00 </span>
+
+              <small> seconds </small>
+            </div>
+          </div>
+
+          <p class="countdown-teaser">
+            some days pass quietly...
+            <br />
+            until one becomes a memory worth keeping.
+          </p>
+          <button id="countdownUnlock" class="countdown-unlock" type="button">
+            one last little lock ❤️
+          </button>
         </div>
+      </section>
 
-
-        <h2 class="countdown-title">
-          Until 14 September
-        </h2>
-
-
-        <div
-          id="countdownClock"
-          class="countdown-clock"
-        >
-
-          <div class="countdown-unit">
-
-            <span id="countdownDays">
-              00
-            </span>
-
-            <small>
-              days
-            </small>
-
-          </div>
-
-
-          <div class="countdown-separator">
-            :
-          </div>
-
-
-          <div class="countdown-unit">
-
-            <span id="countdownHours">
-              00
-            </span>
-
-            <small>
-              hours
-            </small>
-
-          </div>
-
-
-          <div class="countdown-separator">
-            :
-          </div>
-
-
-          <div class="countdown-unit">
-
-            <span id="countdownMinutes">
-              00
-            </span>
-
-            <small>
-              minutes
-            </small>
-
-          </div>
-
-
-          <div class="countdown-separator">
-            :
-          </div>
-
-
-          <div class="countdown-unit">
-
-            <span id="countdownSeconds">
-              00
-            </span>
-
-            <small>
-              seconds
-            </small>
-
-          </div>
-
-        </div>
-
-
-        <p class="countdown-teaser">
-          some days pass quietly...
-          <br />
-          until one becomes a memory worth keeping.
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================
+      <!-- =====================================
          PASSCODE
     ====================================== -->
 
-    <section
-      id="passcodeScene"
-      class="ending-scene passcode-scene"
-    >
+      <section id="passcodeScene" class="ending-scene passcode-scene">
+        <div class="passcode-kicker">okay... now prove you're my kaju</div>
 
-      <div class="passcode-kicker">
-        okay... now prove you're my kaju
-      </div>
+        <h2>One last little lock ❤️</h2>
 
-      <h2>
-        One last little lock ❤️
-      </h2>
+        <p>You know the answer.</p>
 
-      <p>
-        You know the answer.
-      </p>
+        <div id="passcodeDots" class="passcode-dots" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
 
+        <div id="passcodeKeys" class="passcode-keys">
+          <button type="button" data-key="1">1</button>
 
-      <div
-        id="passcodeDots"
-        class="passcode-dots"
-        aria-hidden="true"
-      >
+          <button type="button" data-key="2">2</button>
 
-        <span></span>
-        <span></span>
-        <span></span>
-        <span></span>
+          <button type="button" data-key="3">3</button>
 
-      </div>
+          <button type="button" data-key="4">4</button>
 
+          <button type="button" data-key="5">5</button>
 
-      <div
-        id="passcodeKeys"
-        class="passcode-keys"
-      >
+          <button type="button" data-key="6">6</button>
 
-        <button type="button" data-key="1">
-          1
-        </button>
+          <button type="button" data-key="7">7</button>
 
-        <button type="button" data-key="2">
-          2
-        </button>
+          <button type="button" data-key="8">8</button>
 
-        <button type="button" data-key="3">
-          3
-        </button>
+          <button type="button" data-key="9">9</button>
 
-        <button type="button" data-key="4">
-          4
-        </button>
+          <button type="button" data-action="clear" class="key-special">
+            clear
+          </button>
 
-        <button type="button" data-key="5">
-          5
-        </button>
+          <button type="button" data-key="0">0</button>
 
-        <button type="button" data-key="6">
-          6
-        </button>
+          <button type="button" data-action="back" class="key-special">
+            ←
+          </button>
+        </div>
 
-        <button type="button" data-key="7">
-          7
-        </button>
+        <div id="passcodeMessage" class="passcode-message"></div>
+      </section>
 
-        <button type="button" data-key="8">
-          8
-        </button>
-
-        <button type="button" data-key="9">
-          9
-        </button>
-
-        <button
-          type="button"
-          data-action="clear"
-          class="key-special"
-        >
-          clear
-        </button>
-
-        <button type="button" data-key="0">
-          0
-        </button>
-
-        <button
-          type="button"
-          data-action="back"
-          class="key-special"
-        >
-          ←
-        </button>
-
-      </div>
-
-
-      <div
-        id="passcodeMessage"
-        class="passcode-message"
-      ></div>
-
-    </section>
-
-
-    <!-- =====================================
+      <!-- =====================================
          FINAL REVEAL
     ====================================== -->
 
-    <section
-      id="finalReveal"
-      class="ending-scene final-reveal"
-      data-youtube-id="zqIIUIP5mSg"
-    >
-
-      <div class="final-heart">
-        ♥
-      </div>
-
-      <h2>
-        You really thought I'd stop there? ❤️
-      </h2>
-
-      <p>
-        The real ending is waiting...
-      </p>
-
-      <button
-        id="videoThumbnail"
-        class="video-thumbnail"
-        type="button"
-        aria-label="Play the anniversary video"
+      <section
+        id="finalReveal"
+        class="ending-scene final-reveal"
+        data-youtube-id="zqIIUIP5mSg"
       >
-        <img
-          id="videoThumbnailImage"
-          alt="Anniversary video preview"
-        />
+        <div class="final-heart">♥</div>
 
-        <span class="video-thumbnail-fallback">
-          Our anniversary film
-        </span>
+        <h2>You really thought I'd stop there? ❤️</h2>
 
-        <span class="video-thumbnail-play" aria-hidden="true">
-          ▶
-        </span>
+        <p>The real ending is waiting...</p>
+
+        <button
+          id="videoThumbnail"
+          class="video-thumbnail"
+          type="button"
+          aria-label="Play the anniversary video"
+        >
+          <img id="videoThumbnailImage" alt="Anniversary video preview" />
+
+          <span class="video-thumbnail-fallback"> Our anniversary film </span>
+
+          <span class="video-thumbnail-play" aria-hidden="true"> ▶ </span>
+        </button>
+      </section>
+    </main>
+
+    <div
+      id="videoPlayerOverlay"
+      class="video-player-overlay"
+      aria-hidden="true"
+    >
+      <button
+        id="closeVideoPlayer"
+        class="video-player-close"
+        type="button"
+        aria-label="Close video"
+      >
+        ×
       </button>
 
-    </section>
+      <iframe
+        id="videoPlayer"
+        title="Anniversary video"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+    </div>
 
-  </main>
-
-
-  <div
-    id="videoPlayerOverlay"
-    class="video-player-overlay"
-    aria-hidden="true"
-  >
-    <button
-      id="closeVideoPlayer"
-      class="video-player-close"
-      type="button"
-      aria-label="Close video"
-    >
-      ×
-    </button>
-
-    <iframe
-      id="videoPlayer"
-      title="Anniversary video"
-      allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen
-    ></iframe>
-  </div>
-
-
-  <script
-    src="../js/ending.js?v=4"
-  ></script>
-
-</body>
-
+    <script src="../js/ending.js?v=5"></script>
+  </body>
 </html>

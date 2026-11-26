@@ -253,6 +253,46 @@ button {
   visibility: hidden;
 }
 
+.countdown-unlock {
+  margin-top: 24px;
+  padding: 12px 21px;
+
+  border: 1px solid rgba(231, 214, 178, 0.58);
+  border-radius: 999px;
+
+  background: rgba(64, 74, 47, 0.78);
+  color: var(--cream);
+
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+
+  cursor: pointer;
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    background 180ms ease;
+}
+
+.countdown-scene.is-unlocked .countdown-unlock,
+.countdown-unlock.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.countdown-unlock:hover,
+.countdown-unlock:focus-visible {
+  background: rgba(94, 104, 62, 0.94);
+}
+
 /* =========================================
    SOFT ATMOSPHERE
 ========================================= */
@@ -828,7 +868,6 @@ button {
   font-size: 0.84rem;
 }
 
-
 /* =========================================
    VIDEO REVEAL
 ========================================= */
@@ -873,7 +912,11 @@ button {
   position: absolute;
   inset: 0;
 
-  background: linear-gradient(180deg, rgba(20, 27, 16, 0.08), rgba(20, 27, 16, 0.45));
+  background: linear-gradient(
+    180deg,
+    rgba(20, 27, 16, 0.08),
+    rgba(20, 27, 16, 0.45)
+  );
 }
 
 .video-thumbnail-fallback {
@@ -901,7 +944,9 @@ button {
   font-size: 1.25rem;
   padding-left: 4px;
 
-  transition: transform 180ms ease, background 180ms ease;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
 }
 
 .video-thumbnail:hover .video-thumbnail-play,
@@ -927,7 +972,9 @@ button {
   visibility: hidden;
   pointer-events: none;
 
-  transition: opacity 220ms ease, visibility 220ms ease;
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease;
 }
 
 .video-player-overlay.is-open {
